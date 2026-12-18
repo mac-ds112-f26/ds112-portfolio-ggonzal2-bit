@@ -1,0 +1,49 @@
+---
+title: "Gezelle PVJ"
+---
+
+```{r}
+#packages and data import
+
+library(lubridate)
+library(stringr)
+library(dplyr)
+library(ggplot2)
+library(readxl)
+Access_Log_Activity <- read_excel("~/Downloads/Access Log Activity.xlsx")
+
+
+
+```
+
+```{r}
+#organize + filter
+apps <- c("CHROME", "CALENDAR_APP",
+          "GMAIL_APP", "OTHER_APP", "SAFARI")
+
+daily <- Access_Log_Activity %>%
+  mutate(app = str_extract(`User Agent String`, "[A-Z_]+")) %>%
+  filter(app %in% apps) %>%
+  count(date = as_date(`Activity Timestamp`), app)
+```
+
+
+```{r}
+#plot + titles
+
+ggplot(daily, aes(app, n, fill = app)) +
+  geom_boxplot(show.legend = FALSE) +
+  scale_y_log10() +
+  labs(
+    title = "Gezelle's Distribution of Daily Computer Activity by App",
+    subtitle = str_wrap(
+      "Chrome was the highest with a median of about 12,280 events per day, and followed by Gmail (811). Calendar, Other Apps, and Safari were used far less.",
+      width = 90),
+    caption = "Author: Gezelle  |  Date created: November 18, 2026  |  Data source: Access Log Activity.xlsx from Google Takeout",
+    x = "" ,
+    y = "# of Times in App"
+  ) +
+  theme_minimal()
+
+```
+
