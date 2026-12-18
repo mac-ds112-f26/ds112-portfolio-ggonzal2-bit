@@ -10,9 +10,10 @@
 project:
   type: book
   output-dir: docs
+  images/*"/Users/gezellegonzalezmaldonado/Downloads/Untitled Design (2).png"
+
   # resources:  # in case something was not included in rendered site automatically
   #   - "data/*"
-images/*"/Users/gezellegonzalezmaldonado/Downloads/Untitled Design (2).png"
 
 
 
